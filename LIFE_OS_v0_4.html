@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFE OS</title>
+<style>
+:root{--bg:#101014;--panel:#19191f;--panel2:#202027;--line:#30303a;--text:#f2f1f7;--muted:#9998a8;--accent:#a78bfa;--accent2:#7c5ce7;--green:#80d6ad;--red:#f18c9a;--yellow:#f2ce83;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#29213b 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;gap:26px;background:#111116d9}.brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-weight:750;font-size:18px;letter-spacing:.04em}.logo{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,#c4b5fd,#7756dc);display:grid;place-items:center;color:#171321;font-weight:900}.navlabel{color:#777687;font-size:10px;font-weight:700;letter-spacing:.14em;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--muted);padding:11px 12px;text-align:left;border-radius:11px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#292433;color:#fff}.nav .ico{width:18px;text-align:center;color:#b9a5f8}.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--muted);font-size:12px}.main{padding:30px clamp(18px,4vw,54px);max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{color:var(--muted);font-size:12px}.top h1{font-size:27px;margin:4px 0 0;letter-spacing:-.04em}.datepill{border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:30px;color:var(--muted)}.view{display:none}.view.active{display:block}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:linear-gradient(145deg,#1c1c24,#18181e);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.statlabel{color:var(--muted);font-size:12px}.statvalue{font-size:28px;font-weight:720;letter-spacing:-.04em;margin:8px 0 3px}.statnote{color:var(--muted);font-size:11px}.accent{color:var(--accent)}.cols{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.sectionhead h2{font-size:16px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px}.btn:hover{border-color:#7560ae}.btn.primary{background:var(--accent2);border-color:var(--accent2);color:white}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.tasklist{display:grid;gap:8px}.task{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid #2c2c35;background:#1a1a21;border-radius:12px}.task input{accent-color:var(--accent);width:16px;height:16px}.task.done .taskname{text-decoration:line-through;color:#777}.taskmain{min-width:0;flex:1}.taskname{font-weight:550;overflow-wrap:anywhere}.taskmeta{color:var(--muted);font-size:11px;margin-top:3px}.priority{font-size:10px;padding:3px 7px;border-radius:20px;background:#332b42;color:#cbbaff}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.progress{height:7px;background:#30303a;border-radius:10px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#8262e9,#c4b5fd);border-radius:10px}.habit{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #2c2c35}.habit:last-child{border:0}.habit label{display:flex;gap:9px;align-items:center}.habit input{accent-color:var(--accent);width:16px;height:16px}.schedule{display:grid;gap:8px}.slot{display:grid;grid-template-columns:65px 1fr;gap:10px;align-items:start}.time{color:var(--muted);font-size:11px;padding-top:10px}.slotbox{padding:10px 12px;border-radius:11px;background:#282338;border:1px solid #403455}.slotbox strong{display:block}.slotbox small{color:#b9aecb}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#121218;color:var(--text);padding:11px;border-radius:10px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent2)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #2c2c35}.listrow:last-child{border:0}.amount.plus{color:var(--green)}.amount.minus{color:var(--red)}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.day{min-height:94px;background:#1b1b22;border:1px solid var(--line);border-radius:11px;padding:8px;font-size:11px}.day.today{border-color:var(--accent)}.daynum{font-weight:700;margin-bottom:7px}.eventdot{display:block;background:#39304d;color:#d9ccff;padding:3px 5px;border-radius:5px;margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barrow{display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center;margin:13px 0}.barrow .progress{height:9px}.notice{border:1px solid #51436d;background:#272137;padding:13px 15px;border-radius:12px;color:#d8cdf3;margin-bottom:16px}.hidden{display:none!important}.footerhint{font-size:11px;color:#777687;margin-top:16px}
+@media(max-width:950px){.app{grid-template-columns:75px 1fr}.sidebar{padding:20px 9px}.brand{padding:0 11px}.brand span,.navlabel,.nav button .navtxt,.sidebottom{display:none}.nav button{justify-content:center;font-size:18px}.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.app{display:block}.sidebar{position:sticky;top:0;z-index:5;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;flex-direction:row;align-items:center}.brand{padding:0}.nav{display:flex;margin-left:auto}.nav button{padding:9px}.nav button .ico{width:auto}.main{padding:20px 14px}.stats{gap:9px}.statvalue{font-size:23px}.top h1{font-size:23px}.datepill{font-size:11px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.calendar{gap:3px}.day{min-height:68px;padding:4px;font-size:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">L</div><span>LIFE OS</span></div>
+  <div><div class="navlabel">WORKSPACE</div><nav class="nav">
+    <button class="active" data-view="home"><span class="ico">⌂</span><span class="navtxt">Přehled</span></button>
+    <button data-view="ai"><span class="ico">✧</span><span class="navtxt">LIFE AI</span></button>
+    <button data-view="planner"><span class="ico">◷</span><span class="navtxt">Plánovač</span></button>
+    <button data-view="tasks"><span class="ico">☑</span><span class="navtxt">Úkoly</span></button>
+    <button data-view="calendar"><span class="ico">▦</span><span class="navtxt">Kalendář</span></button>
+    <button data-view="school"><span class="ico">▤</span><span class="navtxt">Škola</span></button>
+    <button data-view="money"><span class="ico">◇</span><span class="navtxt">Finance</span></button>
+    <button data-view="habits"><span class="ico">✳</span><span class="navtxt">Návyky a cíle</span></button>
+    <button data-view="settings"><span class="ico">⚙</span><span class="navtxt">Nastavení</span></button>
+  </nav></div>
+  <div class="sidebottom"><strong style="color:#ddd">Tvůj prostor</strong><br>První verze · lokální režim<br><span class="accent">Cloud synchronizace</span></div>
+</aside>
+<main class="main">
+  <header class="top"><div><div class="eyebrow" id="greeting">TVŮJ OSOBNÍ PROSTOR</div><h1 id="pageTitle">Přehled</h1></div><div class="datepill" id="todayLabel"></div></header>
+  <div class="card" id="cloudCard" style="margin-bottom:16px;border-color:#51436d">
+    <div class="sectionhead"><div><h2>☁ Cloud synchronizace</h2><div class="muted small" id="cloudStatus">Nepřihlášeno · data se ukládají pouze v tomto prohlížeči.</div></div><span class="priority" id="cloudBadge">SYNC OFF</span></div>
+    <div class="formgrid">
+      <div class="field"><label for="cloudEmail">E-mail</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="tvuj@email.cz"></div>
+      <div class="field"><label for="cloudPassword">Heslo</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Alespoň 8 znaků"></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="cloudSignup" onclick="cloudSignUp()">Vytvořit účet</button><button class="btn" id="cloudLogin" onclick="cloudSignIn()">Přihlásit se</button><button class="btn ghost hidden" id="cloudLogout" onclick="cloudSignOut()">Odhlásit se</button><button class="btn ghost hidden" id="cloudSyncNow" onclick="cloudSave(true)">Synchronizovat nyní</button></div>
+    <div class="footerhint">Po přihlášení se tvoje úkoly, kalendář, návyky, cíle, finance a nastavení synchronizují mezi zařízeními. Při prvním přihlášení se nahrají místní data, pokud účet ještě nemá cloudovou zálohu.</div>
+  </div>
+
+  <section class="view active" id="view-home">
+    <div class="grid stats">
+      <div class="card"><div class="statlabel">Úkoly na dnešek</div><div class="statvalue" id="statTasks">0</div><div class="statnote" id="statTasksNote">zatím žádné úkoly</div></div>
+      <div class="card"><div class="statlabel">Dokončeno dnes</div><div class="statvalue accent" id="statDone">0%</div><div class="statnote">postup dnešních úkolů</div></div>
+      <div class="card"><div class="statlabel">Zůstatek</div><div class="statvalue" id="statBalance">0 Kč</div><div class="statnote">zadané příjmy minus výdaje</div></div>
+      <div class="card"><div class="statlabel">Čas na učení dnes</div><div class="statvalue" id="statStudy">0 min</div><div class="statnote">podle naplánovaných studijních bloků</div></div>
+    </div>
+    <div class="grid cols">
+      <div class="grid">
+        <div class="card"><div class="sectionhead"><h2>Dnešní plán</h2><button class="btn ghost" onclick="showView('planner')">Otevřít plánovač →</button></div><div id="todaySchedule" class="schedule"></div></div>
+        <div class="card"><div class="sectionhead"><h2>Moje úkoly</h2><button class="btn" onclick="showView('tasks')">+ Přidat</button></div><div id="homeTasks" class="tasklist"></div></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="sectionhead"><h2>Dnešní návyky</h2><button class="btn ghost" onclick="showView('habits')">Všechny →</button></div><div id="homeHabits"></div></div>
+        <div class="card"><div class="sectionhead"><h2>Finance tento měsíc</h2><button class="btn ghost" onclick="showView('money')">Detail →</button></div><div id="homeMoney"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-ai">
+    <div class="grid cols">
+      <div class="card" style="min-height:570px;display:flex;flex-direction:column">
+        <div class="sectionhead">
+          <div><h2><span class="accent">✧</span> LIFE AI Agent</h2><div class="muted small" id="aiStatus">Kontroluji lokální AI…</div></div>
+          <button class="btn" onclick="checkAI()">Zkontrolovat AI</button>
+        </div>
+        <div id="chatMessages" style="flex:1;min-height:300px;max-height:430px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px">
+          <div class="empty">Ahoj! Jsem LIFE AI. Můžu ti pomoct s učením, plánováním, cíli i financemi. Nahraj materiály nebo mi napiš, co potřebuješ.</div>
+        </div>
+        <div class="field" style="margin-top:12px"><label>Přiložit podklady (PDF, DOCX, PPTX, TXT, MD)</label><input id="aiFiles" type="file" multiple accept=".pdf,.docx,.pptx,.txt,.md"></div>
+        <div class="field" style="margin-top:10px"><label>Tvoje zpráva</label><textarea id="aiInput" rows="3" placeholder="Např. Ve čtvrtek píšu test z biologie. Projdi podklady a navrhni plán učení…"></textarea></div>
+        <div class="actions"><button class="btn primary" id="aiSend" onclick="sendAI()">Odeslat LIFE AI ↗</button><button class="btn" onclick="clearAIChat()">Vymazat chat</button></div>
+        <div class="footerhint">AI běží lokálně přes Ollama. Zprávy a dokumenty se neposílají do placené cloudové AI služby.</div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="sectionhead"><h2>Co LIFE AI umí</h2><badge>Agent</badge></div>
+          <div class="habit"><span><strong>Studijní asistent</strong><div class="muted small">Analyzuje podklady a navrhuje učební plán.</div></span><icon name="book-open" class="accent"/></div>
+          <div class="habit"><span><strong>Plánovací asistent</strong><div class="muted small">Pracuje s úkoly, termíny a volným časem.</div></span><icon name="calendar" class="accent"/></div>
+          <div class="habit"><span><strong>Finanční přehled</strong><div class="muted small">Vyhodnocuje zadané příjmy a výdaje.</div></span><icon name="wallet" class="accent"/></div>
+          <div class="habit"><span><strong>Osobní progres</strong><div class="muted small">Sleduje úkoly, návyky a cíle.</div></span><icon name="chart-no-axes-combined" class="accent"/></div>
+        </div>
+        <div class="card"><h2>Navržené akce</h2><div class="muted small">Pokud AI navrhne vytvoření úkolu nebo události, zobrazí se zde ke schválení.</div><div id="aiActions" style="margin-top:12px"><div class="empty">Zatím žádné návrhy.</div></div></div>
+        <div class="card"><h2>Jak aktivovat AI zdarma</h2><ol class="muted small" style="padding-left:18px;line-height:1.8"><li>Nainstaluj Ollama z ollama.com.</li><li>Otevři PowerShell a spusť <code>ollama pull qwen2.5:3b</code>.</li><li>Spusť soubor <code>start_life_os.bat</code> z balíčku.</li></ol><div class="footerhint">Model běží na tvém PC. Rychlost a kvalita závisí na výkonu počítače.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-planner">
+    <div class="card"><div class="sectionhead"><div><h2>Automatický denní plán</h2><div class="muted small">Rozloží úkoly do příštích 7 dní podle termínů, priorit, pevných aktivit a událostí.</div></div><button class="btn primary" onclick="generatePlan()">Naplánovat 7 dní</button></div><div class="formgrid">
+      <div class="field"><label>Začátek volného času</label><input id="freeStart" type="time" value="16:00"></div>
+      <div class="field"><label>Konec dne / nejpozději</label><input id="freeEnd" type="time" value="21:00"></div>
+      <div class="field"><label>Délka studijního bloku (min)</label><select id="blockLen"><option>25</option><option selected>40</option><option>50</option><option>60</option></select></div>
+      <div class="field"><label>Pauza mezi bloky (min)</label><select id="breakLen"><option>5</option><option selected>10</option><option>15</option></select></div>
+    </div><div class="actions"><button class="btn" onclick="addFixedBlock()">+ Přidat pevnou aktivitu</button><button class="btn" onclick="showView('tasks')">Spravovat úkoly</button></div></div>
+    <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Navržený rozvrh</h2><span class="muted small" id="planLabel">Zatím není vytvořen</span></div><div id="plannerSchedule" class="schedule"><div class="empty">Přidej úkoly a klikni na „Naplánovat 7 dní“.</div></div></div>
+    <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Pevné aktivity</h2><span class="muted small">Škola, trénink, cesta…</span></div><div id="fixedList"></div></div>
+  </section>
+
+  <section class="view" id="view-tasks">
+    <div class="card"><div class="sectionhead"><h2>Přidat úkol</h2></div><form id="taskForm"><div class="formgrid">
+      <div class="field full"><label>Název úkolu</label><input id="taskName" required placeholder="Např. Naučit se biologii – kapitola 3"></div>
+      <div class="field"><label>Typ</label><select id="taskType"><option value="study">Učení</option><option value="personal">Osobní</option><option value="project">Projekt</option><option value="other">Ostatní</option></select></div>
+      <div class="field"><label>Termín</label><input id="taskDue" type="date" required></div>
+      <div class="field"><label>Odhadovaná práce (min)</label><input id="taskMinutes" type="number" min="5" step="5" value="40" required></div>
+      <div class="field"><label>Priorita</label><select id="taskPriority"><option value="3">Vysoká</option><option value="2" selected>Normální</option><option value="1">Nízká</option></select></div>
+      <div class="field full"><label>Poznámka (volitelné)</label><input id="taskNote" placeholder="Rozsah, kapitoly, co přesně udělat…"></div>
+    </div><div class="actions"><button class="btn primary" type="submit">Přidat úkol</button></div></form></div>
+    <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Všechny úkoly</h2><select id="taskFilter" style="background:#121218;color:#ddd;border:1px solid var(--line);padding:8px;border-radius:9px" onchange="renderTasks()"><option value="open">Nesplněné</option><option value="all">Všechny</option><option value="done">Splněné</option></select></div><div id="allTasks" class="tasklist"></div></div>
+  </section>
+
+  <section class="view" id="view-calendar">
+    <div class="card"><div class="sectionhead"><div><h2>Kalendář</h2><div class="muted small">Termíny úkolů a osobní události</div></div><div><button class="btn" onclick="changeMonth(-1)">←</button> <button class="btn" onclick="changeMonth(1)">→</button></div></div><h3 id="monthTitle"></h3><div class="calendar" id="calendarGrid"></div></div>
+    <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Přidat událost</h2></div><form id="eventForm"><div class="formgrid"><div class="field"><label>Název</label><input id="eventName" required placeholder="Např. Trénink"></div><div class="field"><label>Datum</label><input id="eventDate" type="date" required></div><div class="field"><label>Od</label><input id="eventStart" type="time" value="17:00"></div><div class="field"><label>Do</label><input id="eventEnd" type="time" value="18:00"></div></div><div class="actions"><button class="btn primary">Přidat do kalendáře</button></div></form></div>
+  </section>
+
+  <section class="view" id="view-school">
+    <div class="card"><div class="sectionhead"><h2>Škola a učivo</h2><button class="btn primary" onclick="showView('tasks')">+ Přidat studijní úkol</button></div><p class="muted small">Zadej test jako úkol, odhadni rozsah a čas. Plánovač ho rozdělí do dostupných dnů před termínem.</p><div id="schoolSummary"></div></div>
+  </section>
+
+  <section class="view" id="view-money">
+    <div class="grid stats"><div class="card"><div class="statlabel">Celkový zůstatek</div><div class="statvalue" id="moneyBalance">0 Kč</div></div><div class="card"><div class="statlabel">Příjmy tento měsíc</div><div class="statvalue" style="color:var(--green)" id="moneyIncome">0 Kč</div></div><div class="card"><div class="statlabel">Výdaje tento měsíc</div><div class="statvalue" style="color:var(--red)" id="moneyExpense">0 Kč</div></div><div class="card"><div class="statlabel">Měsíční rozpočet</div><div class="statvalue" id="moneyBudgetView">Nenastaven</div></div></div>
+    <div class="grid cols"><div class="card"><div class="sectionhead"><h2>Nová transakce</h2></div><form id="moneyForm"><div class="formgrid"><div class="field full"><label>Popis</label><input id="moneyDesc" required placeholder="Např. Oběd"></div><div class="field"><label>Částka (Kč)</label><input id="moneyAmount" type="number" min="1" step="1" required></div><div class="field"><label>Typ</label><select id="moneyType"><option value="expense">Výdaj</option><option value="income">Příjem</option></select></div><div class="field"><label>Kategorie</label><select id="moneyCategory"><option>Jídlo</option><option>Doprava</option><option>Zábava</option><option>Oblečení</option><option>Škola</option><option>Sport</option><option>Ostatní</option></select></div><div class="field"><label>Datum</label><input id="moneyDate" type="date" required></div></div><div class="actions"><button class="btn primary">Uložit transakci</button></div></form><div class="field" style="margin-top:18px"><label>Měsíční limit výdajů (Kč)</label><input id="budgetInput" type="number" min="0" placeholder="Např. 3000" onchange="saveBudget()"></div></div>
+    <div class="card"><div class="sectionhead"><h2>Poslední transakce</h2></div><div id="transactions"></div><div class="sectionhead" style="margin-top:20px"><h2>Výdaje podle kategorií</h2></div><div id="categoryBars"></div></div></div>
+  </section>
+
+  <section class="view" id="view-habits">
+    <div class="card"><div class="sectionhead"><h2>Moje návyky</h2></div><form id="habitForm" class="formgrid"><div class="field"><label>Název návyku</label><input id="habitName" required placeholder="Např. Číst 10 stran"></div><div class="field"><label>Cíl</label><input id="habitTarget" placeholder="Např. 10 stran"></div><div class="field full"><button class="btn primary">+ Přidat návyk</button></div></form><div id="habitList" style="margin-top:18px"></div></div>
+    <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Roční cíle</h2></div><form id="goalForm" class="formgrid"><div class="field"><label>Cíl</label><input id="goalName" required placeholder="Např. Přečíst 12 knih"></div><div class="field"><label>Termín</label><input id="goalDue" type="date"></div><div class="field full"><button class="btn primary">+ Přidat cíl</button></div></form><div id="goalList" style="margin-top:15px"></div></div>
+  </section>
+
+  <section class="view" id="view-settings">
+    <div class="card"><h2>Nastavení LIFE OS</h2><p class="muted">Základní údaje pro plánování a zálohu dat.</p><form id="settingsForm"><div class="formgrid">
+      <div class="field"><label>Čas, kdy obvykle vstáváš</label><input type="time" id="wakeTime" value="06:30"></div>
+      <div class="field"><label>Čas, kdy chceš končit den</label><input type="time" id="sleepTime" value="22:00"></div>
+      <div class="field"><label>Výchozí délka učení (min)</label><input type="number" id="defaultStudy" min="10" value="40"></div>
+      <div class="field"><label>Měna</label><select id="currency"><option value="Kč">CZK – Kč</option></select></div>
+    </div><div class="actions"><button class="btn primary">Uložit nastavení</button></div></form></div>
+    <div class="card" style="margin-top:15px"><h2>Data a záloha</h2><p class="muted small">Export vytvoří soubor se všemi tvými daty. Import může obnovit dříve uloženou zálohu.</p><div class="actions"><button class="btn" onclick="exportData()">Exportovat zálohu</button><label class="btn">Importovat zálohu<input type="file" accept="application/json" hidden onchange="importData(event)"></label><button class="btn danger" onclick="resetData()">Smazat všechna data</button></div><p class="footerhint">Cloud synchronizace je dostupná po přihlášení k účtu.</p></div>
+  </section>
+  <div class="footerhint">LIFE OS · verze 0.4 · Cloud synchronizace přes Supabase.</div>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const KEY='lifeos_v1';
+const SUPABASE_URL='https://eferznqkrtpbaybwonje.supabase.co';
+const SUPABASE_KEY='sb_publishable_Ll7IFeKg2UYMP3Ae24YwZA_431-frgS';
+const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+let cloudUser=null,cloudReady=false,cloudTimer=null,cloudBusy=false;
+const today=()=>new Date().toISOString().slice(0,10);
+const fresh=()=>({tasks:[],events:[],transactions:[],habits:[{id:crypto.randomUUID(),name:'Vypít dostatek vody',target:'',checks:{}},{id:crypto.randomUUID(),name:'Přečíst 10 stran',target:'10 stran',checks:{}}],goals:[],fixed:[],settings:{wake:'06:30',sleep:'22:00',study:40,currency:'Kč',budget:0},plans:{}});
+let data;try{data={...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{data=fresh()}
+function save(){persistData();renderAll()}
+function persistData(){localStorage.setItem(KEY,JSON.stringify(data));scheduleCloudSave()}
+function scheduleCloudSave(){if(!cloudUser||!cloudReady)return;clearTimeout(cloudTimer);setCloudStatus('Změny čekají na synchronizaci…','SYNC…');cloudTimer=setTimeout(()=>cloudSave(false),1200)}
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0}).format(n)+' Kč';
+const dateText=d=>new Date(d+'T12:00:00').toLocaleDateString('cs-CZ',{day:'numeric',month:'short'});
+const mins=t=>{let [h,m]=t.split(':').map(Number);return h*60+m};
+const hh=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('pageTitle').textContent=({home:'Přehled',ai:'LIFE AI',planner:'Plánovač',tasks:'Úkoly',calendar:'Kalendář',school:'Škola',money:'Finance',habits:'Návyky a cíle',settings:'Nastavení'})[v];renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function isDone(t){return !!t.done}
+function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="taskmain"><div class="taskname">${esc(t.name)}</div><div class="taskmeta">${t.type==='study'?'Učení':t.type==='project'?'Projekt':t.type==='personal'?'Osobní':'Ostatní'} · ${dateText(t.due)} · ${t.minutes} min ${t.note?'· '+esc(t.note):''}</div></div><span class="priority">${t.priority==3?'Vysoká':t.priority==2?'Normální':'Nízká'}</span><button class="btn ghost" onclick="deleteTask('${t.id}')">×</button></div>`}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function deleteTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save()}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();data.tasks.push({id:crypto.randomUUID(),name:$('taskName').value.trim(),type:$('taskType').value,due:$('taskDue').value,minutes:+$('taskMinutes').value,priority:+$('taskPriority').value,note:$('taskNote').value,done:false});e.target.reset();$('taskMinutes').value=40;$('taskDue').value=today();save()});
+function renderTasks(){let f=$('taskFilter').value;let ts=[...data.tasks].filter(t=>f==='all'||(f==='done'?t.done:!t.done)).sort((a,b)=>a.due.localeCompare(b.due));$('allTasks').innerHTML=ts.length?ts.map(taskHTML).join(''):'<div class="empty">Tady zatím nic není.</div>'}
+function dateAdd(iso,days){let d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
+function generatePlan(){
+ let start=mins($('freeStart').value),end=mins($('freeEnd').value),block=+$('blockLen').value,br=+$('breakLen').value;
+ if(end<=start){alert('Konec dne musí být později než začátek.');return}
+ const first=today(),days=7, pending=data.tasks.filter(t=>!t.done&&t.due>=first).sort((a,b)=>a.due.localeCompare(b.due)||b.priority-a.priority||a.minutes-b.minutes);
+ const plans={};let remaining=new Map(pending.map(t=>[t.id,Math.max(5,+t.minutes||40)]));
+ for(let day=0;day<days;day++){
+  const date=dateAdd(first,day);
+  const fixed=[
+   ...data.fixed.filter(x=>x.date===date).map(x=>({start:mins(x.start),end:mins(x.end),title:x.name,kind:'fixed'})),
+   ...data.events.filter(x=>x.date===date).map(x=>({start:mins(x.start),end:mins(x.end),title:x.name,kind:'event'}))
+  ].sort((a,b)=>a.start-b.start);
+  let cursor=start, free=[];
+  fixed.forEach(f=>{if(f.end<=start||f.start>=end)return;if(f.start>cursor)free.push([cursor,Math.min(f.start,end)]);cursor=Math.max(cursor,f.end)});
+  if(cursor<end)free.push([cursor,end]);
+  let slots=[];
+  free.forEach(([a,b])=>{for(let p=a;p+15<=b;){let len=Math.min(block,b-p);if(len>=15)slots.push({start:p,end:p+len});p+=len+br}});
+  let result=[];
+  // Existing fixed items are retained in the visible daily schedule.
+  fixed.forEach(f=>result.push(f));
+  for(const slot of slots){
+   let task=pending.find(t=>t.due>=date && (remaining.get(t.id)||0)>0);
+   if(!task)break;
+   let left=remaining.get(task.id),duration=Math.min(left,slot.end-slot.start);
+   result.push({start:slot.start,end:slot.start+duration,title:task.name,kind:'task',taskId:task.id});
+   remaining.set(task.id,left-duration);
+  }
+  result.sort((a,b)=>(a.start??9999)-(b.start??9999));
+  plans[date]=result;
+ }
+ // Carry any unscheduled remainder on the last eligible date as a clear warning.
+ pending.forEach(t=>{let left=remaining.get(t.id)||0;if(left>0){let date=t.due<dateAdd(first,days-1)?t.due:dateAdd(first,days-1);if(!plans[date])plans[date]=[];plans[date].push({start:null,end:null,title:`Nezařazeno · ${t.name} (${left} min)`,kind:'overflow',taskId:t.id})}});
+ data.plans={...data.plans,...plans};
+ persistData();
+ renderAll();
+ $('planLabel').textContent='Vygenerováno · '+days+' dní';
+}
+function scheduleHTML(items){if(!items?.length)return '<div class="empty">Zatím tu nic není. Přidej úkoly nebo vytvoř plán.</div>';return items.map(s=>`<div class="slot"><div class="time">${s.start===null?'Později':hh(s.start)}</div><div class="slotbox" style="${s.kind==='fixed'||s.kind==='event'?'background:#202a2a;border-color:#344b45':s.kind==='overflow'?'background:#352328;border-color:#69404a':''}"><strong>${esc(s.title)}</strong><small>${s.start===null?'Nevešlo se do dnešního volného času':hh(s.start)+' – '+hh(s.end)+(s.kind==='fixed'?' · pevná aktivita':s.kind==='event'?' · událost':s.kind==='overflow'?' · upozornění':' · plánovaný blok')}</small></div></div>`).join('')}
+function addFixedBlock(){let name=prompt('Název aktivity (např. škola, cesta, trénink):');if(!name)return;let date=prompt('Datum (RRRR-MM-DD):',today());if(!date)return;let start=prompt('Začátek (HH:MM):','15:00');let end=prompt('Konec (HH:MM):','16:00');if(!/^\d\d:\d\d$/.test(start)||!/^\d\d:\d\d$/.test(end)||mins(end)<=mins(start)){alert('Zkontroluj zadané časy.');return}data.fixed.push({id:crypto.randomUUID(),name,date,start,end});save()}
+function renderFixed(){$('fixedList').innerHTML=data.fixed.length?data.fixed.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(f=>`<div class="listrow"><div><strong>${esc(f.name)}</strong><div class="muted small">${dateText(f.date)} · ${f.start}–${f.end}</div></div><button class="btn ghost" onclick="deleteFixed('${f.id}')">×</button></div>`).join(''):'<div class="empty">Přidej školu, cestu, tréninky nebo jiné pevné aktivity.</div>'}
+function deleteFixed(id){data.fixed=data.fixed.filter(x=>x.id!==id);save()}
+$('eventForm').addEventListener('submit',e=>{e.preventDefault();data.events.push({id:crypto.randomUUID(),name:$('eventName').value,date:$('eventDate').value,start:$('eventStart').value,end:$('eventEnd').value});e.target.reset();$('eventDate').value=today();save()});
+let calDate=new Date();function changeMonth(n){calDate.setMonth(calDate.getMonth()+n);renderCalendar()}
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),offset=(first.getDay()+6)%7;$('monthTitle').textContent=first.toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});let out=['Po','Út','St','Čt','Pá','So','Ne'].map(x=>`<div class="muted small">${x}</div>`).join('');for(let i=0;i<offset;i++)out+='<div></div>';for(let d=1;d<=days;d++){let date=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,items=[...data.events.filter(x=>x.date===date),...data.tasks.filter(x=>x.due===date).map(t=>({name:t.name}))];out+=`<div class="day ${date===today()?'today':''}"><div class="daynum">${d}</div>${items.slice(0,3).map(x=>`<span class="eventdot">${esc(x.name)}</span>`).join('')}</div>`}$('calendarGrid').innerHTML=out}
+$('moneyForm').addEventListener('submit',e=>{e.preventDefault();data.transactions.push({id:crypto.randomUUID(),desc:$('moneyDesc').value,amount:+$('moneyAmount').value,type:$('moneyType').value,category:$('moneyCategory').value,date:$('moneyDate').value});e.target.reset();$('moneyDate').value=today();save()});
+function saveBudget(){data.settings.budget=+$('budgetInput').value||0;persistData();renderMoney()}
+function renderMoney(){let bal=data.transactions.reduce((s,t)=>s+(t.type==='income'?t.amount:-t.amount),0),month=today().slice(0,7),tx=data.transactions.filter(t=>t.date.startsWith(month)),inc=tx.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp=tx.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);$('moneyBalance').textContent=fmt(bal);$('moneyIncome').textContent=fmt(inc);$('moneyExpense').textContent=fmt(exp);$('moneyBudgetView').textContent=data.settings.budget?fmt(data.settings.budget):'Nenastaven';$('budgetInput').value=data.settings.budget||'';$('transactions').innerHTML=[...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(t=>`<div class="listrow"><div><strong>${esc(t.desc)}</strong><div class="muted small">${esc(t.category)} · ${dateText(t.date)}</div></div><span class="amount ${t.type==='income'?'plus':'minus'}">${t.type==='income'?'+':'−'}${fmt(t.amount)}</span></div>`).join('')||'<div class="empty">Zatím žádné transakce.</div>';let cats={};tx.filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);let max=Math.max(1,...Object.values(cats));$('categoryBars').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="barrow"><span class="small">${esc(k)}</span><div class="progress"><i style="width:${v/max*100}%"></i></div><span class="small">${Math.round(v)} Kč</span></div>`).join('')||'<div class="muted small">Výdaje se zobrazí po zadání transakcí.</div>';let homeBal=bal;$('statBalance').textContent=fmt(homeBal);$('homeMoney').innerHTML=`<div class="statvalue">${fmt(homeBal)}</div><div class="muted small">Tento měsíc: příjmy ${fmt(inc)} · výdaje ${fmt(exp)}</div><div class="progress" style="margin-top:12px"><i style="width:${data.settings.budget?Math.min(100,exp/data.settings.budget*100):0}%"></i></div><div class="muted small" style="margin-top:5px">${data.settings.budget?`Vyčerpáno ${Math.round(exp/data.settings.budget*100)} % limitu`:'Nastav si měsíční rozpočet ve financích.'}</div>`}
+$('habitForm').addEventListener('submit',e=>{e.preventDefault();data.habits.push({id:crypto.randomUUID(),name:$('habitName').value,target:$('habitTarget').value,checks:{}});e.target.reset();save()});
+function toggleHabit(id){let h=data.habits.find(x=>x.id===id);if(h){h.checks=h.checks||{};h.checks[today()]=!h.checks[today()]}save()}
+function deleteHabit(id){data.habits=data.habits.filter(x=>x.id!==id);save()}
+function renderHabits(){let html=data.habits.map(h=>`<div class="habit"><label><input type="checkbox" ${h.checks?.[today()]?'checked':''} onchange="toggleHabit('${h.id}')"><span><strong>${esc(h.name)}</strong><div class="muted small">${esc(h.target||'Denní návyk')}</div></span></label><button class="btn ghost" onclick="deleteHabit('${h.id}')">×</button></div>`).join('')||'<div class="empty">Přidej svůj první návyk.</div>';$('habitList').innerHTML=html;$('homeHabits').innerHTML=html}
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();data.goals.push({id:crypto.randomUUID(),name:$('goalName').value,due:$('goalDue').value,done:false});e.target.reset();save()});
+function toggleGoal(id){let g=data.goals.find(x=>x.id===id);if(g)g.done=!g.done;save()}
+function renderGoals(){$('goalList').innerHTML=data.goals.map(g=>`<div class="listrow"><label><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal('${g.id}')"> ${esc(g.name)}</label><span class="muted small">${g.due?dateText(g.due):'Bez termínu'}</span></div>`).join('')||'<div class="empty">Zatím nemáš žádné cíle.</div>'}
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();data.settings.wake=$('wakeTime').value;data.settings.sleep=$('sleepTime').value;data.settings.study=+$('defaultStudy').value;save();alert('Nastavení uloženo.')});
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='life-os-zaloha-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.settings)throw Error();data={...fresh(),...x};save();alert('Záloha obnovena.')}catch{alert('Soubor není platná LIFE OS záloha.')}};r.readAsText(f)}
+function resetData(){if(confirm('Opravdu smazat všechna data LIFE OS? Tuto akci nelze vrátit.')){data=fresh();save()}}
+function renderSchool(){let ts=data.tasks.filter(t=>t.type==='study'),pending=ts.filter(t=>!t.done),minutes=pending.reduce((s,t)=>s+t.minutes,0);$('schoolSummary').innerHTML=`<div class="grid stats" style="margin-top:16px"><div><div class="statlabel">Studijní úkoly</div><div class="statvalue">${ts.length}</div></div><div><div class="statlabel">Zbývá dokončit</div><div class="statvalue">${pending.length}</div></div><div><div class="statlabel">Odhad zbývající práce</div><div class="statvalue">${Math.round(minutes/60*10)/10} h</div></div><div><div class="statlabel">Splněno</div><div class="statvalue">${ts.length?Math.round((ts.length-pending.length)/ts.length*100):0}%</div></div></div>${pending.length?pending.map(t=>`<div class="listrow"><div><strong>${esc(t.name)}</strong><div class="muted small">Termín ${dateText(t.due)} · ${t.minutes} min</div></div><span class="priority">${t.priority===3?'Vysoká':t.priority===2?'Normální':'Nízká'}</span></div>`).join(''):'<div class="empty">Přidej studijní úkol a uvidíš zde svůj přehled.</div>'}`}
+function renderHome(){let ts=data.tasks.filter(t=>t.due===today()),done=ts.filter(t=>t.done).length;$('statTasks').textContent=ts.filter(t=>!t.done).length;$('statTasksNote').textContent=ts.length?`${done} z ${ts.length} dokončeno`:'zatím žádné úkoly';$('statDone').textContent=(ts.length?Math.round(done/ts.length*100):0)+'%';let plan=data.plans[today()]||[];$('todaySchedule').innerHTML=scheduleHTML(plan);$('homeTasks').innerHTML=ts.length?ts.map(taskHTML).join(''):'<div class="empty">Na dnešek nemáš žádné úkoly.</div>';let study=(plan||[]).filter(x=>x.kind==='task'&&data.tasks.find(t=>t.id===x.taskId)?.type==='study').reduce((s,x)=>s+x.end-x.start,0);$('statStudy').textContent=study+' min'}
+function renderAll(){let d=new Date();$('todayLabel').textContent=d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long'});$('greeting').textContent=(d.getHours()<12?'DOBRÉ RÁNO':d.getHours()<18?'DOBRÉ ODPOLEDNE':'DOBRÝ VEČER')+' · TVŮJ OSOBNÍ PROSTOR';$('taskDue').value=$('taskDue').value||today();$('eventDate').value=$('eventDate').value||today();$('moneyDate').value=$('moneyDate').value||today();renderTasks();renderHome();renderFixed();renderCalendar();renderMoney();renderHabits();renderGoals();renderSchool();$('plannerSchedule').innerHTML=Array.from({length:7},(_,i)=>{let d=dateAdd(today(),i),items=data.plans[d]||[];return `<div style="margin-bottom:16px"><div class="sectionhead"><strong>${i===0?'Dnes':dateText(d)}</strong><span class="muted small">${items.filter(x=>x.kind==='task').length} bloků</span></div>${scheduleHTML(items)}</div>`}).join('');$('wakeTime').value=data.settings.wake||'06:30';$('sleepTime').value=data.settings.sleep||'22:00';$('defaultStudy').value=data.settings.study||40}
+// LIFE AI: lokální agent přes Python bridge + Ollama. Model pouze navrhuje akce; uživatel je schvaluje.
+let aiHistory=[];
+let aiPending=[];
+function addChat(role,text){let box=$('chatMessages');let div=document.createElement('div');div.style.cssText='max-width:92%;align-self:'+(role==='user'?'flex-end':'flex-start')+';background:'+(role==='user'?'#302448':'#24212E')+';border:1px solid '+(role==='user'?'#51436d':'#34313f')+';border-radius:14px;padding:11px 13px;white-space:pre-wrap;overflow-wrap:anywhere';div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight}
+async function checkAI(){try{let r=await fetch('/api/health');let j=await r.json();$('aiStatus').textContent=j.ollama?'● AI připravena · '+j.model:'● Server běží, ale Ollama není spuštěná';$('aiStatus').style.color=j.ollama?'var(--green)':'var(--yellow)'}catch{$('aiStatus').textContent='● LIFE OS server není spuštěný. Otevři aplikaci přes start_life_os.bat.';$('aiStatus').style.color='var(--yellow)'}}
+function buildContext(){return {today:today(),tasks:data.tasks,events:data.events,transactions:data.transactions,habits:data.habits.map(h=>({name:h.name,done:!!h.checks?.[today()]})),goals:data.goals,fixed:data.fixed,settings:data.settings}}
+async function sendAI(){let msg=$('aiInput').value.trim(),files=[...$('aiFiles').files];if(!msg&&!files.length)return; if(msg)addChat('user',msg);$('aiInput').value='';$('aiSend').disabled=true;$('aiSend').textContent='Pracuji…';
+ try{
+  let docs=[];
+  if(files.length){for(let f of files){let fd=new FormData();fd.append('file',f);let up=await fetch('/api/upload',{method:'POST',body:fd});let uj=await up.json();if(!up.ok)throw Error(uj.error||'Soubor se nepodařilo načíst');docs.push({name:uj.name,text:uj.text});addChat('assistant','Podklad načten: '+uj.name+' ('+uj.chars+' znaků)')}}
+  $('aiFiles').value='';
+  let payload={message:msg||'Analyzuj prosím přiložené podklady.',history:aiHistory.slice(-8),context:buildContext(),documents:docs};
+  let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let j=await r.json();if(!r.ok)throw Error(j.error||'AI požadavek selhal');
+  addChat('assistant',j.reply||'Nemám odpověď.');aiHistory.push({role:'user',content:msg||'Analyzuj podklady'},{role:'assistant',content:j.reply||''});
+  if(j.actions?.length){aiPending=j.actions;renderAIActions()}
+ }catch(e){addChat('assistant','Nepodařilo se spojit s lokální AI: '+e.message+'\n\nZkontroluj, že běží LIFE OS server a Ollama a že máš stažený model.')}
+ finally{$('aiSend').disabled=false;$('aiSend').textContent='Odeslat LIFE AI ↗'}
+}
+function renderAIActions(){$('aiActions').innerHTML=aiPending.length?aiPending.map((a,i)=>`<div class="card" style="padding:12px;margin-bottom:9px"><strong>${esc(a.title||a.type||'Navržená akce')}</strong><div class="muted small" style="margin:5px 0">${esc(a.description||JSON.stringify(a.data||{}))}</div><div class="actions"><button class="btn primary" onclick="approveAIAction(${i})">Schválit</button><button class="btn" onclick="rejectAIAction(${i})">Zamítnout</button></div></div>`).join(''):'<div class="empty">Zatím žádné návrhy.</div>'}
+function approveAIAction(i){let a=aiPending[i];if(!a)return;let d=a.data||{};if(!confirm('Opravdu provést: '+(a.title||a.type)+'?'))return;
+ if(a.type==='create_task'){if(!d.name||!d.due||!d.minutes){alert('Návrh úkolu nemá všechny povinné údaje.');return}data.tasks.push({id:crypto.randomUUID(),name:String(d.name).slice(0,180),type:['study','personal','project','other'].includes(d.task_type)?d.task_type:'study',due:d.due,minutes:Math.max(5,Math.min(600,+d.minutes||40)),priority:[1,2,3].includes(+d.priority)?+d.priority:2,note:String(d.note||'').slice(0,500),done:false})}
+ else if(a.type==='create_event'){if(!d.name||!d.date||!d.start||!d.end){alert('Návrh události nemá všechny povinné údaje.');return}data.events.push({id:crypto.randomUUID(),name:String(d.name).slice(0,180),date:d.date,start:d.start,end:d.end})}
+ else {alert('Tento typ akce zatím není povolen.');return}
+ aiPending.splice(i,1);save();renderAIActions();addChat('assistant','Hotovo. Schválená akce byla přidána do LIFE OS.')}
+function rejectAIAction(i){aiPending.splice(i,1);renderAIActions()}
+function clearAIChat(){if(!confirm('Vymazat historii tohoto chatu?'))return;aiHistory=[];$('chatMessages').innerHTML='<div class="empty">Chat byl vymazán. S čím ti pomůžu?</div>'}
+
+function setCloudStatus(message,badge){$('cloudStatus').textContent=message;$('cloudBadge').textContent=badge||'SYNC OFF';}
+function cloudUi(signedIn){$('cloudSignup').classList.toggle('hidden',signedIn);$('cloudLogin').classList.toggle('hidden',signedIn);$('cloudLogout').classList.toggle('hidden',!signedIn);$('cloudSyncNow').classList.toggle('hidden',!signedIn);$('cloudEmail').disabled=signedIn;$('cloudPassword').disabled=signedIn;}
+async function cloudSignUp(){
+ if(!sb){alert('Nepodařilo se načíst knihovnu Supabase. Zkontroluj připojení k internetu a obnov stránku.');return}
+ const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
+ if(!email||password.length<8){alert('Zadej platný e-mail a heslo dlouhé alespoň 8 znaků.');return}
+ setCloudStatus('Vytvářím účet…','ČEKÁM');
+ const {data:result,error}=await sb.auth.signUp({email,password});
+ if(error){setCloudStatus('Registrace se nepodařila: '+error.message,'CHYBA');return}
+ if(result.session){await activateCloud(result.session.user)}else{setCloudStatus('Účet byl vytvořen. Zkontroluj e-mail a potvrď registraci, potom se přihlas.','POTVRĎ E-MAIL');alert('Účet byl vytvořen. Pokud Supabase vyžaduje potvrzení e-mailu, otevři potvrzovací zprávu a potom se přihlas.')}
+}
+async function cloudSignIn(){
+ if(!sb){alert('Nepodařilo se načíst knihovnu Supabase. Zkontroluj internet a obnov stránku.');return}
+ const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
+ if(!email||!password){alert('Vyplň e-mail a heslo.');return}
+ setCloudStatus('Přihlašuji…','ČEKÁM');
+ const {data:result,error}=await sb.auth.signInWithPassword({email,password});
+ if(error){setCloudStatus('Přihlášení se nepodařilo: '+error.message,'CHYBA');return}
+ await activateCloud(result.user);
+}
+async function activateCloud(user){
+ cloudUser=user;cloudReady=false;cloudUi(true);setCloudStatus('Načítám data z cloudu…','NAČÍTÁM');
+ const {data:row,error}=await sb.from('lifeos_data').select('data').eq('user_id',user.id).maybeSingle();
+ if(error){cloudUser=null;cloudUi(false);setCloudStatus('Chyba při načítání cloudu: '+error.message,'CHYBA');return}
+ if(row&&row.data&&typeof row.data==='object'){
+   data={...fresh(),...row.data};localStorage.setItem(KEY,JSON.stringify(data));renderAll();
+   cloudReady=true;setCloudStatus('Přihlášeno jako '+user.email+' · data načtena z cloudu.','SYNC ON');
+ }else{
+   cloudReady=true;const ok=await cloudSave(true);
+   if(ok)setCloudStatus('Přihlášeno jako '+user.email+' · místní data byla poprvé nahrána.','SYNC ON');
+ }
+}
+async function cloudSave(manual=false){
+ if(!sb||!cloudUser||!cloudReady||cloudBusy)return false;
+ cloudBusy=true;if(manual)setCloudStatus('Synchronizuji…','SYNC…');
+ const snapshot=JSON.parse(JSON.stringify(data));
+ const {error}=await sb.from('lifeos_data').upsert({user_id:cloudUser.id,data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ cloudBusy=false;
+ if(error){setCloudStatus('Synchronizace selhala: '+error.message,'CHYBA');return false}
+ if(manual||$('cloudBadge').textContent!=='SYNC ON')setCloudStatus('Přihlášeno jako '+cloudUser.email+' · synchronizováno.','SYNC ON');
+ return true;
+}
+async function cloudSignOut(){if(!sb)return;await sb.auth.signOut();cloudUser=null;cloudReady=false;clearTimeout(cloudTimer);cloudUi(false);setCloudStatus('Odhlášeno · data zůstávají uložená v tomto prohlížeči.','SYNC OFF')}
+async function initCloud(){
+ cloudUi(false);
+ if(!sb){setCloudStatus('Knihovna Supabase se nenačetla. Zkontroluj internetové připojení.','CHYBA');return}
+ const {data:sessionData,error}=await sb.auth.getSession();
+ if(error){setCloudStatus('Nelze ověřit přihlášení: '+error.message,'CHYBA');return}
+ if(sessionData.session)await activateCloud(sessionData.session.user);
+}
+$('aiInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAI()}});
+renderAll();
+initCloud();
+checkAI();
+</script>
+</body>
+</html>
